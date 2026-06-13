@@ -32,8 +32,8 @@
     "zod-to-json-schema": "^3.25.2"
   },
   "devDependencies": {
-    "@types/yauzl": "^2.10.3",
-    "typescript": "^5.5.3",
-    "vitest": "^2.0.0"
+    "@types/yauzl": "^3.4.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
   }
 }
