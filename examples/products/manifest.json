@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "com.heads.products",
+  "name": "Products to Excel",
+  "version": "0.1.0",
+  "description": "Export products created by a chosen user, optionally including inactive ones. Columns: name, first sales price amount, product group name, and status. CommerceOS serializes the rows server-side via Accept: text/csv.",
+  "vendor": {
+    "name": "Heads",
+    "url": "https://heads.com"
+  },
+  "tenant": {
+    "baseUrl": "http://localhost:5000",
+    "locked": false
+  },
+  "auth": {
+    "methods": ["api-key", "oauth2-client-credentials"]
+  },
+  "parameters": [
+    {
+      "name": "includeInactive",
+      "label": "Include inactive products",
+      "type": "boolean",
+      "default": false,
+      "trueValue": "",
+      "falseValue": "~where(status=Active)",
+      "description": "When unchecked, only products with status \"Active\" are exported."
+    },
+    {
+      "name": "createdByAgent",
+      "label": "Created by",
+      "type": "apiFetched",
+      "request": {
+        "path": "/api/v1/users~with(agent)"
+      },
+      "valueExpr": "agent/identifiers/com.heads.seedID",
+      "labelExpr": "agent/name",
+      "template": "~where(createdBy/identifiers/com.heads.seedID={value})",
+      "cacheTtlSeconds": 600,
+      "description": "Optional. Leave blank to export products from every user."
+    }
+  ],
+  "mappedTypes": [
+    {
+      "name": "com.heads.product-row",
+      "file": "mapped-types/product-row.json",
+      "install": true,
+      "docs": {
+        "Name": "Product display name as shown on receipts and in the catalog.",
+        "Price": "Numeric value of the first sales price record on the product. Note: CommerceOS may store this as a scaled integer — divide by the tenant's stored scaling factor to get the human-readable amount.",
+        "Currency": "ISO-4217 currency code of the first sales price (e.g. SEK, NOK, EUR).",
+        "Product group": "Name of the immediate parent product group this product belongs to. Empty for top-level products with no group.",
+        "Status": "Lifecycle status: Active, Inactive, or Pending. Active products are sellable; Inactive are retired but kept for historical receipts."
+      }
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "products",
+      "label": "Products",
+      "description": "Flattened product rows in the order returned by CommerceOS.",
+      "path": "/api/v1/products{includeInactive}{createdByAgent}",
+      "mappedType": "com.heads.product-row",
+      "fetchFormat": "csv",
+      "requires": ["includeInactive"],
+      "outputs": [
+        {
+          "format": "xlsx",
+          "filename": "products.xlsx",
+          "sheetName": "Products"
+        }
+      ]
+    }
+  ]
+}

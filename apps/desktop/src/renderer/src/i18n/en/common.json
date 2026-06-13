@@ -1,0 +1,113 @@
+{
+  "app": {
+    "extractor": "Heads Extractor"
+  },
+  "sidebar": {
+    "bundles": "Bundles",
+    "empty": "No bundles installed",
+    "import": "Import bundle"
+  },
+  "empty": {
+    "intro": "Bundles describe what to fetch from a CommerceOS tenant. Drop one in to get started.",
+    "selectFromSidebar": "Select a bundle from the sidebar."
+  },
+  "dropzone": {
+    "title": "Drop a bundle here",
+    "subtitle": "Drag a <code>.heads-bundle</code> file or a bundle directory."
+  },
+  "bundle": {
+    "remove": "Remove",
+    "removeBundle": "Remove bundle",
+    "removeConfirmTitle": "Remove bundle",
+    "removeConfirmMessage": "Remove \"{{name}}\" from the extractor?",
+    "removeConfirmDetail": "The bundle file and stored credentials for this bundle will be removed from this machine. You can re-import the bundle later.",
+    "removedToast": "Bundle removed"
+  },
+  "tenant": {
+    "title": "Tenant",
+    "url": "Tenant URL",
+    "placeholder": "https://your-tenant.app.heads.com",
+    "help": "Each customer's CommerceOS environment has its own URL. Bundles are portable — enter the URL for this install."
+  },
+  "credentials": {
+    "title": "Credentials",
+    "method": "Method",
+    "methodApiKey": "API key",
+    "methodOAuth": "OAuth2 client credentials",
+    "apiKey": "API key",
+    "clientId": "Client ID",
+    "clientSecret": "Client secret",
+    "test": "Test and save",
+    "testing": "Testing…",
+    "forget": "Forget credentials",
+    "forgetConfirmTitle": "Forget credentials",
+    "forgetConfirmMessage": "Forget saved credentials for \"{{name}}\"?",
+    "forgetConfirmDetail": "You will need to re-enter them to run this bundle again.",
+    "forgetButton": "Forget",
+    "forgottenToast": "Credentials forgotten",
+    "connected": "Connected",
+    "failed": "Failed",
+    "testingShort": "Testing…",
+    "notConfigured": "Not configured",
+    "couldNotConnect": "Could not connect",
+    "savedToast": "Credentials verified and saved"
+  },
+  "parameters": {
+    "title": "Parameters",
+    "select": "— Select —",
+    "loading": "Loading…",
+    "reload": "Reload options",
+    "clear": "Clear selection",
+    "selectAll": "Select all",
+    "allSelected": "All {{count}} selected",
+    "nSelected_one": "{{count}} selected",
+    "nSelected_other": "{{count}} selected"
+  },
+  "output": {
+    "title": "Output",
+    "directory": "Output directory",
+    "placeholder": "Choose a folder…",
+    "browse": "Browse",
+    "open": "Open",
+    "openInFinder": "Open in Finder/Explorer",
+    "couldNotOpen": "Could not open output directory"
+  },
+  "run": {
+    "title": "Run",
+    "start": "Run extraction",
+    "running": "Running…",
+    "cancel": "Cancel",
+    "openFile": "Open file",
+    "openFiles_one": "Open {{count}} output file",
+    "openFiles_other": "Open {{count}} output files",
+    "logsPlaceholder": "Logs will appear here.",
+    "details": "Details",
+    "finished": "Extraction finished",
+    "cancelled": "Extraction cancelled",
+    "endpointFailed": "{{id}} failed",
+    "queued": "Queued",
+    "rowsRunning_one": "Running · {{count}} row",
+    "rowsRunning_other": "Running · {{count}} rows",
+    "summaryRowsFiles_one": "{{rows}} row · {{files}} file",
+    "summaryRowsFiles_other": "{{rows}} rows · {{files}} files",
+    "failedWith": "Failed: {{error}}"
+  },
+  "import": {
+    "couldNot": "Could not import bundle",
+    "withWarnings_one": "Imported with {{count}} warning",
+    "withWarnings_other": "Imported with {{count}} warnings",
+    "success": "Imported \"{{name}}\""
+  },
+  "update": {
+    "available": "Heads Extractor {{version}} is available — downloading…",
+    "downloading": "Downloading {{version}}… {{percent}}%",
+    "ready": "Heads Extractor {{version}} is ready to install",
+    "install": "Install and restart",
+    "error": "Update check failed: {{message}}",
+    "dismiss": "Dismiss"
+  },
+  "confirm": {
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  }
+}

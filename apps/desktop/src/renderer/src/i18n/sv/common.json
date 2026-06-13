@@ -1,0 +1,113 @@
+{
+  "app": {
+    "extractor": "Heads Extractor"
+  },
+  "sidebar": {
+    "bundles": "Paket",
+    "empty": "Inga paket installerade.",
+    "import": "Importera paket"
+  },
+  "empty": {
+    "intro": "Paket beskriver vad som ska hämtas från en CommerceOS-instans. Släpp ett här för att komma igång.",
+    "selectFromSidebar": "Välj ett paket från sidopanelen."
+  },
+  "dropzone": {
+    "title": "Släpp ett paket här",
+    "subtitle": "Dra en <code>.heads-bundle</code>-fil eller en paketmapp."
+  },
+  "bundle": {
+    "remove": "Ta bort",
+    "removeBundle": "Ta bort paket",
+    "removeConfirmTitle": "Ta bort paket",
+    "removeConfirmMessage": "Ta bort \"{{name}}\" från extractorn?",
+    "removeConfirmDetail": "Paketfilen och sparade uppgifter för detta paket kommer att tas bort från den här datorn. Du kan importera paketet igen senare.",
+    "removedToast": "Paket borttaget"
+  },
+  "tenant": {
+    "title": "Miljö",
+    "url": "Miljö-URL",
+    "placeholder": "https://din-miljö.app.heads.com",
+    "help": "Varje kunds CommerceOS-miljö har en egen URL. Paket är portabla — ange URL för denna installation."
+  },
+  "credentials": {
+    "title": "Inloggning",
+    "method": "Metod",
+    "methodApiKey": "API-nyckel",
+    "methodOAuth": "OAuth2-klientuppgifter",
+    "apiKey": "API-nyckel",
+    "clientId": "Klient-ID",
+    "clientSecret": "Klienthemlighet",
+    "test": "Testa och spara",
+    "testing": "Testar…",
+    "forget": "Glöm inloggning",
+    "forgetConfirmTitle": "Glöm inloggning",
+    "forgetConfirmMessage": "Glöm sparade uppgifter för \"{{name}}\"?",
+    "forgetConfirmDetail": "Du måste ange dem på nytt för att kunna köra paketet igen.",
+    "forgetButton": "Glöm",
+    "forgottenToast": "Inloggning bortglömd",
+    "connected": "Ansluten",
+    "failed": "Misslyckades",
+    "testingShort": "Testar…",
+    "notConfigured": "Inte konfigurerat",
+    "couldNotConnect": "Kunde inte ansluta",
+    "savedToast": "Inloggning verifierad och sparad"
+  },
+  "parameters": {
+    "title": "Parametrar",
+    "select": "— Välj —",
+    "loading": "Laddar…",
+    "reload": "Ladda om alternativ",
+    "clear": "Rensa val",
+    "selectAll": "Markera alla",
+    "allSelected": "Alla {{count}} valda",
+    "nSelected_one": "{{count}} vald",
+    "nSelected_other": "{{count}} valda"
+  },
+  "output": {
+    "title": "Utdata",
+    "directory": "Utdatamapp",
+    "placeholder": "Välj en mapp…",
+    "browse": "Bläddra",
+    "open": "Öppna",
+    "openInFinder": "Öppna i Finder/Utforskaren",
+    "couldNotOpen": "Kunde inte öppna utdatamappen"
+  },
+  "run": {
+    "title": "Körning",
+    "start": "Kör extraktion",
+    "running": "Kör…",
+    "cancel": "Avbryt",
+    "openFile": "Öppna fil",
+    "openFiles_one": "Öppna {{count}} utdatafil",
+    "openFiles_other": "Öppna {{count}} utdatafiler",
+    "logsPlaceholder": "Loggar visas här.",
+    "details": "Detaljer",
+    "finished": "Extraktion klar",
+    "cancelled": "Extraktion avbruten",
+    "endpointFailed": "{{id}} misslyckades",
+    "queued": "I kö",
+    "rowsRunning_one": "Kör · {{count}} rad",
+    "rowsRunning_other": "Kör · {{count}} rader",
+    "summaryRowsFiles_one": "{{rows}} rad · {{files}} fil",
+    "summaryRowsFiles_other": "{{rows}} rader · {{files}} filer",
+    "failedWith": "Misslyckades: {{error}}"
+  },
+  "import": {
+    "couldNot": "Kunde inte importera paketet",
+    "withWarnings_one": "Importerad med {{count}} varning",
+    "withWarnings_other": "Importerad med {{count}} varningar",
+    "success": "Importerade \"{{name}}\""
+  },
+  "update": {
+    "available": "Heads Extractor {{version}} är tillgänglig — laddar ner…",
+    "downloading": "Laddar ner {{version}}… {{percent}}%",
+    "ready": "Heads Extractor {{version}} är redo att installeras",
+    "install": "Installera och starta om",
+    "error": "Uppdateringskontroll misslyckades: {{message}}",
+    "dismiss": "Stäng"
+  },
+  "confirm": {
+    "confirm": "Bekräfta",
+    "cancel": "Avbryt"
+  }
+}

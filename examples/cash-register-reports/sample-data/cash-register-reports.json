@@ -1,0 +1,177 @@
+[
+  {
+    "@type": "cash register report",
+    "identifiers": {
+      "@type": "POS report identifiers",
+      "key": "52bc3a72584d4ac1d9f8d9b3fde3f3f5",
+      "reportId": "LXICRR0000000001"
+    },
+    "savedAt": "2026-03-05T14:08:28.225Z",
+    "intervalStart": "2026-02-04T11:27:39.969Z",
+    "intervalEnd": "2026-02-04T23:00:31.977Z",
+    "posTerminal": {
+      "@type": "POS terminal",
+      "identifiers": {
+        "@type": "POS terminal identifiers",
+        "key": "1604c4079ced831f731af899485c6350",
+        "posTerminalName": "QS kasse web",
+        "no.lysebc.bcId": "QS_WEB",
+        "no.lysebc.systemid": "FA62B539-9C34-F011-9A4A-002248757BD2"
+      },
+      "status": "Active",
+      "profile": {
+        "@type": "POS profile",
+        "identifiers": {
+          "@type": "POS profile identifiers",
+          "key": "a39d5744bac3137ead0fde6f4f67b00c",
+          "posProfileId": "ice-cash"
+        },
+        "name": "ICE cash"
+      },
+      "assignedDevice": {
+        "@type": "device",
+        "identifiers": {
+          "@type": "common identifiers",
+          "key": "bc7714f1118a85c695de0778206371c0",
+          "com.heads.seedID": "QS Test 2-device"
+        },
+        "status": "Active",
+        "name": "QS Test 2"
+      },
+      "associatedNode": {
+        "@type": "store",
+        "identifiers": {
+          "@type": "common identifiers",
+          "key": "e560ce0414cd5cd2274dc11c06f64d8f",
+          "com.heads.seedID": "store-storo",
+          "no.lyse.diego-dealer-id": "04c07055-c54a-ed11-8503-005056954b0c",
+          "no.lysebc.posid": "5",
+          "no.lysebc.systemid": "99AAE634-387C-F011-8EEF-6045BDC698C4"
+        },
+        "name": "Storo storsenter"
+      }
+    },
+    "reportedBy": {
+      "@type": "person",
+      "identifiers": {
+        "@type": "common identifiers",
+        "key": "c8750859f2c2c7ba2fad0635a0cc02e7",
+        "com.heads.seedID": "qsystems-person"
+      },
+      "fullName": "Johan Johansson Qsystems",
+      "givenName": "Johan",
+      "familyName": "Johansson Qsystems"
+    },
+    "inspectedBy": {
+      "@type": "person",
+      "identifiers": {
+        "@type": "common identifiers",
+        "key": "c8750859f2c2c7ba2fad0635a0cc02e7",
+        "com.heads.seedID": "qsystems-person"
+      },
+      "fullName": "Johan Johansson Qsystems",
+      "givenName": "Johan",
+      "familyName": "Johansson Qsystems"
+    },
+    "lastReceipt": {
+      "@type": "receipt",
+      "identifiers": {
+        "@type": "receipt identifiers",
+        "key": "a5d13539569f96955ee00fbda802e924",
+        "receiptID": "LXI00000000001"
+      },
+      "seller": {
+        "@type": "store",
+        "identifiers": {
+          "@type": "common identifiers",
+          "key": "e560ce0414cd5cd2274dc11c06f64d8f",
+          "com.heads.seedID": "store-storo",
+          "no.lyse.diego-dealer-id": "04c07055-c54a-ed11-8503-005056954b0c",
+          "no.lysebc.posid": "5",
+          "no.lysebc.systemid": "99AAE634-387C-F011-8EEF-6045BDC698C4"
+        },
+        "name": "Storo storsenter"
+      },
+      "buyer": {
+        "@type": "person",
+        "identifiers": {
+          "@type": "common identifiers",
+          "key": "13b27ed63fe9e31b093acb1bd135ac97",
+          "no.lyse.customerId": "98765432:test:user"
+        },
+        "fullName": "Test User",
+        "givenName": "Test",
+        "familyName": "User"
+      },
+      "timestamp": "2026-02-04T11:34:29.821Z",
+      "totalAmount": "299",
+      "roundingAmount": "0",
+      "items": [
+        {
+          "@type": "receipt item",
+          "description": "Essentials iPhone 11, TPU back cover, Transparent",
+          "product": {
+            "@type": "product",
+            "identifiers": {
+              "@type": "common identifiers",
+              "key": "f419878ba8f9d4a17788a1688d8d23f4",
+              "no.lysebc.itemNo": "5706470110823",
+              "no.lysebc.systemid": "0BDEC5A9-213F-ED11-947F-0050569AE4BA"
+            },
+            "name": "Essentials iPhone 11, TPU back cover, Transparent",
+            "gtin": [],
+            "status": "Active"
+          },
+          "quantity": "1",
+          "salesAmount": "239.2",
+          "taxAmount": "59.8",
+          "discountAmount": "0",
+          "totalAmount": "299",
+          "unitAmount": "239.2",
+          "vatPercentage": "25",
+          "discountPercentage": "0"
+        }
+      ],
+      "payments": [
+        {
+          "@type": "payment",
+          "identifiers": {
+            "@type": "payment identifiers",
+            "key": "e400b6e0a757d1d32edf4ec92179f37a",
+            "transactionId": "5F6E8D41CF7F4E7584D55518BEB0A906"
+          },
+          "paymentType": "PAYMENT",
+          "method": "com.heads.cash",
+          "amount": "299",
+          "currencyCode": "NOK"
+        }
+      ],
+      "externalSettlements": []
+    },
+    "status": "inspected",
+    "bankBags": [],
+    "cashSummation": {
+      "@type": "cash currency summation",
+      "NOK": {
+        "@type": "cash summation",
+        "bank": "0",
+        "leave": "100",
+        "declared": "100",
+        "expected": "299",
+        "difference": "-199"
+      }
+    },
+    "cashSummationEntries": [
+      {
+        "@type": "cash summation entry",
+        "bank": "0",
+        "leave": "100",
+        "declared": "100",
+        "expected": "299",
+        "difference": "-199",
+        "currency": "NOK"
+      }
+    ],
+    "empty": false
+  }
+]

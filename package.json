@@ -1,0 +1,44 @@
+{
+  "name": "heads-extractor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Desktop tool for extracting data from CommerceOS instances via plugin-style bundles",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ByHeads/heads-extractor"
+  },
+  "engines": {
+    "node": ">=20.10.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "build": "pnpm -r --filter='./packages/*' build && pnpm -r --filter='./apps/*' build",
+    "build:packages": "pnpm -r --filter='./packages/*' build",
+    "dev": "pnpm --filter @heads-extractor/desktop dev",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "validate-bundle": "node packages/bundle-validator/dist/cli.js",
+    "verify-mappings": "node scripts/verify-mappings.mjs",
+    "release:dist": "pnpm --filter @heads-extractor/desktop run dist",
+    "clean": "pnpm -r exec rm -rf dist out node_modules/.cache && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^20.14.0",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.6.0",
+    "prettier": "^3.8.4",
+    "typescript": "^5.5.3",
+    "typescript-eslint": "^8.61.0"
+  }
+}

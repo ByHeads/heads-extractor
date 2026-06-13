@@ -1,0 +1,11 @@
+{
+  "identifiers": { "mappedTypeName": "com.heads.product-row" },
+  "active": true,
+  "body": {
+    "Name": "name",
+    "Price": "prices~first/amount/value",
+    "Currency": "prices~first/amount/currency",
+    "Product group": "parentGroup/name",
+    "Status": "status"
+  }
+}

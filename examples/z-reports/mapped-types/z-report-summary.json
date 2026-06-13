@@ -1,0 +1,27 @@
+{
+  "identifiers": { "mappedTypeName": "com.heads.z-report-summary" },
+  "active": true,
+  "body": {
+    "Z-report ID": "identifiers/reportId",
+    "Issued at": "timestamp",
+    "Period start": "intervalStart",
+    "Period end": "intervalEnd",
+    "Store": "posTerminal/associatedNode/name",
+    "POS terminal": "posTerminal/identifiers/posTerminalName",
+    "Device": "posTerminal/assignedDevice/name",
+    "Receipt count": "receiptCount",
+    "Sales gross": "totalSaleAmount",
+    "Returns": "totalReturnAmount",
+    "Net sales": "totalNetSaleAmount",
+    "Delivered": "totalDeliveredAmount",
+    "Discount count": "manualDiscountCount",
+    "Discount amount": "manualDiscountAmount",
+    "Parked count": "totalParkedCount",
+    "Parked amount": "totalParkedAmount",
+    "Drawer opens (automatic)": "automaticRegisterOpenedCount",
+    "Drawer opens (manual)": "manualRegisterOpenedCount",
+    "Grand total sales": "grandTotalSaleAmount",
+    "Grand total returns": "grandTotalReturnAmount",
+    "Grand total net sales": "grandTotalNetSaleAmount"
+  }
+}

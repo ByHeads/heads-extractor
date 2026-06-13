@@ -1,0 +1,26 @@
+{
+  "identifiers": { "mappedTypeName": "com.heads.cash-register-cash" },
+  "active": true,
+  "body": {
+    "Report ID": "identifiers/reportId",
+    "Saved at": "savedAt",
+    "Period end": "intervalEnd",
+    "Store": "posTerminal/associatedNode/name",
+    "POS terminal": "posTerminal/identifiers/posTerminalName",
+    "NOK to bank": "cashSummationEntries~where(currency=NOK)~first/bank",
+    "NOK float remaining": "cashSummationEntries~where(currency=NOK)~first/leave",
+    "NOK declared": "cashSummationEntries~where(currency=NOK)~first/declared",
+    "NOK expected": "cashSummationEntries~where(currency=NOK)~first/expected",
+    "NOK difference": "cashSummationEntries~where(currency=NOK)~first/difference",
+    "SEK to bank": "cashSummationEntries~where(currency=SEK)~first/bank",
+    "SEK float remaining": "cashSummationEntries~where(currency=SEK)~first/leave",
+    "SEK declared": "cashSummationEntries~where(currency=SEK)~first/declared",
+    "SEK expected": "cashSummationEntries~where(currency=SEK)~first/expected",
+    "SEK difference": "cashSummationEntries~where(currency=SEK)~first/difference",
+    "DKK to bank": "cashSummationEntries~where(currency=DKK)~first/bank",
+    "DKK float remaining": "cashSummationEntries~where(currency=DKK)~first/leave",
+    "DKK declared": "cashSummationEntries~where(currency=DKK)~first/declared",
+    "DKK expected": "cashSummationEntries~where(currency=DKK)~first/expected",
+    "DKK difference": "cashSummationEntries~where(currency=DKK)~first/difference"
+  }
+}

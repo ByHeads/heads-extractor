@@ -1,0 +1,70 @@
+appId: com.heads.extractor
+productName: Heads Extractor
+copyright: Copyright (c) 2026 Heads
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - 'out/**/*'
+  - 'resources/**/*'
+  - 'package.json'
+  - '!**/{.eslintrc,.gitignore,tsconfig.json,*.map,*.md}'
+
+asar: true
+
+fileAssociations:
+  - ext: heads-bundle
+    name: Heads Extractor Bundle
+    role: Editor
+    rank: Owner
+
+mac:
+  category: public.app-category.business
+  icon: build/icon.icns
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+
+linux:
+  icon: build/icon.png
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  category: Office
+  mimeTypes:
+    - application/x-heads-bundle
+
+publish:
+  provider: github
+  releaseType: release

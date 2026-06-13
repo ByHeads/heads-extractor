@@ -1,0 +1,18 @@
+{
+  "identifiers": { "mappedTypeName": "com.heads.cash-register-summary" },
+  "active": true,
+  "body": {
+    "Report ID": "identifiers/reportId",
+    "Saved at": "savedAt",
+    "Period start": "intervalStart",
+    "Period end": "intervalEnd",
+    "Store": "posTerminal/associatedNode/name",
+    "POS terminal": "posTerminal/identifiers/posTerminalName",
+    "Reported by": "reportedBy/fullName",
+    "Inspected by": "inspectedBy/fullName",
+    "Status": "status",
+    "Last receipt ID": "lastReceipt/identifiers/receiptID",
+    "Last receipt at": "lastReceipt/timestamp",
+    "Last receipt total": "lastReceipt/totalAmount"
+  }
+}

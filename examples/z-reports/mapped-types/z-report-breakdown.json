@@ -1,0 +1,27 @@
+{
+  "identifiers": { "mappedTypeName": "com.heads.z-report-breakdown" },
+  "active": true,
+  "body": {
+    "Z-report ID": "identifiers/reportId",
+    "Issued at": "timestamp",
+    "Period end": "intervalEnd",
+    "Store": "posTerminal/associatedNode/name",
+    "POS terminal": "posTerminal/identifiers/posTerminalName",
+    "VAT 25% net": "vatSummationEntries~where(vatCode=25)~first/netAmount",
+    "VAT 25% VAT": "vatSummationEntries~where(vatCode=25)~first/vatAmount",
+    "VAT 25% gross": "vatSummationEntries~where(vatCode=25)~first/grossAmount",
+    "VAT 12% net": "vatSummationEntries~where(vatCode=12)~first/netAmount",
+    "VAT 12% VAT": "vatSummationEntries~where(vatCode=12)~first/vatAmount",
+    "VAT 12% gross": "vatSummationEntries~where(vatCode=12)~first/grossAmount",
+    "VAT 6% net": "vatSummationEntries~where(vatCode=6)~first/netAmount",
+    "VAT 6% VAT": "vatSummationEntries~where(vatCode=6)~first/vatAmount",
+    "VAT 6% gross": "vatSummationEntries~where(vatCode=6)~first/grossAmount",
+    "VAT 0% net": "vatSummationEntries~where(vatCode=0)~first/netAmount",
+    "Card in": "paymentSummationEntries~where(paymentMethod=com.heads.adyen)~first/incomingAmount",
+    "Card out": "paymentSummationEntries~where(paymentMethod=com.heads.adyen)~first/outgoingAmount",
+    "Cash in": "paymentSummationEntries~where(paymentMethod=com.heads.cash)~first/incomingAmount",
+    "Cash out": "paymentSummationEntries~where(paymentMethod=com.heads.cash)~first/outgoingAmount",
+    "Store credit in": "paymentSummationEntries~where(paymentMethod=com.heads.store-credit)~first/incomingAmount",
+    "Store credit out": "paymentSummationEntries~where(paymentMethod=com.heads.store-credit)~first/outgoingAmount"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "app": {
+    "extractor": "Heads Extractor"
+  },
+  "sidebar": {
+    "bundles": "Pakker",
+    "empty": "Ingen pakker installert",
+    "import": "Importer pakke"
+  },
+  "empty": {
+    "intro": "Pakker beskriver hva som skal hentes fra en CommerceOS-instans. Slipp en her for å komme i gang.",
+    "selectFromSidebar": "Velg en pakke fra sidepanelet."
+  },
+  "dropzone": {
+    "title": "Slipp en pakke her",
+    "subtitle": "Dra en <code>.heads-bundle</code>-fil eller en pakkemappe."
+  },
+  "bundle": {
+    "remove": "Fjern",
+    "removeBundle": "Fjern pakke",
+    "removeConfirmTitle": "Fjern pakke",
+    "removeConfirmMessage": "Fjerne \"{{name}}\" fra extractoren?",
+    "removeConfirmDetail": "Pakkefilen og lagrede påloggingsopplysninger for denne pakken blir fjernet fra denne maskinen. Du kan importere pakken på nytt senere.",
+    "removedToast": "Pakke fjernet"
+  },
+  "tenant": {
+    "title": "Miljø",
+    "url": "Miljø-URL",
+    "placeholder": "https://din-miljø.app.heads.com",
+    "help": "Hver kundes CommerceOS-miljø har sin egen URL. Pakker er portable — oppgi URL for denne installasjonen."
+  },
+  "credentials": {
+    "title": "Pålogging",
+    "method": "Metode",
+    "methodApiKey": "API-nøkkel",
+    "methodOAuth": "OAuth2 klientopplysninger",
+    "apiKey": "API-nøkkel",
+    "clientId": "Klient-ID",
+    "clientSecret": "Klienthemmelighet",
+    "test": "Test og lagre",
+    "testing": "Tester…",
+    "forget": "Glem pålogging",
+    "forgetConfirmTitle": "Glem pålogging",
+    "forgetConfirmMessage": "Glemme lagrede opplysninger for \"{{name}}\"?",
+    "forgetConfirmDetail": "Du må oppgi dem på nytt for å kjøre denne pakken igjen.",
+    "forgetButton": "Glem",
+    "forgottenToast": "Pålogging glemt",
+    "connected": "Tilkoblet",
+    "failed": "Mislyktes",
+    "testingShort": "Tester…",
+    "notConfigured": "Ikke konfigurert",
+    "couldNotConnect": "Kunne ikke koble til",
+    "savedToast": "Pålogging bekreftet og lagret"
+  },
+  "parameters": {
+    "title": "Parametere",
+    "select": "— Velg —",
+    "loading": "Laster…",
+    "reload": "Last alternativer på nytt",
+    "clear": "Fjern valg",
+    "selectAll": "Velg alle",
+    "allSelected": "Alle {{count}} valgt",
+    "nSelected_one": "{{count}} valgt",
+    "nSelected_other": "{{count}} valgt"
+  },
+  "output": {
+    "title": "Utdata",
+    "directory": "Utdatamappe",
+    "placeholder": "Velg en mappe…",
+    "browse": "Bla gjennom",
+    "open": "Åpne",
+    "openInFinder": "Åpne i Finder/Utforsker",
+    "couldNotOpen": "Kunne ikke åpne utdatamappen"
+  },
+  "run": {
+    "title": "Kjør",
+    "start": "Kjør uthenting",
+    "running": "Kjører…",
+    "cancel": "Avbryt",
+    "openFile": "Åpne fil",
+    "openFiles_one": "Åpne {{count}} utdatafil",
+    "openFiles_other": "Åpne {{count}} utdatafiler",
+    "logsPlaceholder": "Logger vises her.",
+    "details": "Detaljer",
+    "finished": "Uthenting fullført",
+    "cancelled": "Uthenting avbrutt",
+    "endpointFailed": "{{id}} mislyktes",
+    "queued": "I kø",
+    "rowsRunning_one": "Kjører · {{count}} rad",
+    "rowsRunning_other": "Kjører · {{count}} rader",
+    "summaryRowsFiles_one": "{{rows}} rad · {{files}} fil",
+    "summaryRowsFiles_other": "{{rows}} rader · {{files}} filer",
+    "failedWith": "Mislyktes: {{error}}"
+  },
+  "import": {
+    "couldNot": "Kunne ikke importere pakken",
+    "withWarnings_one": "Importert med {{count}} advarsel",
+    "withWarnings_other": "Importert med {{count}} advarsler",
+    "success": "Importerte \"{{name}}\""
+  },
+  "update": {
+    "available": "Heads Extractor {{version}} er tilgjengelig — laster ned…",
+    "downloading": "Laster ned {{version}}… {{percent}}%",
+    "ready": "Heads Extractor {{version}} er klar til å installeres",
+    "install": "Installer og start på nytt",
+    "error": "Oppdateringssjekk mislyktes: {{message}}",
+    "dismiss": "Lukk"
+  },
+  "confirm": {
+    "confirm": "Bekreft",
+    "cancel": "Avbryt"
+  }
+}

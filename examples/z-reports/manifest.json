@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "com.heads.z-reports",
+  "name": "Z-Reports (industry-standard flat export)",
+  "version": "0.2.0",
+  "description": "End-of-day Z-reports across one or more POS terminals, exported as a multi-sheet Excel workbook. Sheet 1 carries the standard report header + totals; sheet 2 inlines the VAT-by-rate and payment-method breakdowns required for Skatteverket / generic POS accounting.",
+  "vendor": { "name": "Heads", "url": "https://heads.com" },
+  "auth": {
+    "methods": ["api-key", "oauth2-client-credentials"],
+    "scopes": ["retail:read", "pos:read"]
+  },
+  "parameters": [
+    {
+      "name": "dateRange",
+      "label": "Date or date range",
+      "type": "dateRange",
+      "required": true,
+      "defaultFrom": "today",
+      "defaultTo": "today",
+      "description": "Filter z-reports by issue timestamp. Set the same date in both fields for a single day."
+    },
+    {
+      "name": "posTerminals",
+      "label": "POS terminals",
+      "type": "apiFetched",
+      "multiple": true,
+      "defaultAll": true,
+      "required": true,
+      "request": { "path": "/api/v1/pos-terminals~with(associatedNode)" },
+      "valueExpr": "identifiers/posTerminalName",
+      "labelExpr": "identifiers/posTerminalName",
+      "groupExpr": "associatedNode/name",
+      "itemTemplate": "posTerminal/identifiers/posTerminalName={value}",
+      "template": "~either({value})",
+      "cacheTtlSeconds": 600,
+      "description": "All terminals selected by default. Deselect to scope the export."
+    }
+  ],
+  "mappedTypes": [
+    {
+      "name": "com.heads.z-report-summary",
+      "file": "mapped-types/z-report-summary.json",
+      "install": true,
+      "docs": {
+        "Z-report ID": "Sequential identifier per POS terminal. Skatteverket SKVFS 2014:9 requires this counter to be gap-free per terminal — auditors verify continuity by sorting on this column.",
+        "Issued at": "ISO-8601 timestamp when the terminal closed the Z-report. Reflects local close time, normalised to UTC.",
+        "Period start": "Start of the period the Z-report covers (typically previous-day 23:00 UTC for Swedish stores running on a local-midnight cutoff).",
+        "Period end": "End of the period the Z-report covers. Use this column (not 'Issued at') for daily reconciliation grouping.",
+        "Store": "Name of the store the POS terminal is associated with.",
+        "POS terminal": "Internal terminal name as registered in CommerceOS.",
+        "Device": "Hardware device assigned to the terminal at close time. Used as a proxy for cashier identity when no operator field is available.",
+        "Receipt count": "Number of receipts issued during the period.",
+        "Sales gross": "Total sale amount in the period, including VAT.",
+        "Returns": "Total returned amount in the period, including VAT. Always negative.",
+        "Net sales": "Net (ex-VAT) sales for the period = Sales gross − Returns − VAT.",
+        "Delivered": "Goods delivered but not yet finalised (deferred revenue / pending fulfilment). Zero for most retail flows.",
+        "Discount count": "Number of receipts that include at least one manually applied discount.",
+        "Discount amount": "Total monetary value of manually applied discounts in the period.",
+        "Parked count": "Number of transactions left parked (open) at close.",
+        "Parked amount": "Total amount of parked transactions at close.",
+        "Drawer opens (automatic)": "Drawer opens triggered by a completed sale.",
+        "Drawer opens (manual)": "Drawer opens via no-sale (cashier opened the drawer without a transaction). Auditors flag elevated counts here.",
+        "Grand total sales": "Running cumulative sales total — never resets. Used to detect missed Z-reports by checking the delta against this row's 'Sales gross'.",
+        "Grand total returns": "Running cumulative returns total — never resets.",
+        "Grand total net sales": "Running cumulative net sales total — never resets. Should match Grand total sales − Grand total returns − cumulative VAT."
+      }
+    },
+    {
+      "name": "com.heads.z-report-breakdown",
+      "file": "mapped-types/z-report-breakdown.json",
+      "install": true,
+      "docs": {
+        "Z-report ID": "Sequential identifier per POS terminal. Join with the Summary sheet on this column.",
+        "Issued at": "ISO-8601 timestamp when the Z-report was closed.",
+        "Period end": "End of the period the Z-report covers.",
+        "Store": "Name of the store the POS terminal is associated with.",
+        "POS terminal": "Internal terminal name as registered in CommerceOS.",
+        "VAT 25% net": "Net (ex-VAT) sales taxed at the 25% Swedish standard rate.",
+        "VAT 25% VAT": "Output VAT collected at 25%.",
+        "VAT 25% gross": "Gross sales (incl. VAT) at 25%. Should equal VAT 25% net + VAT 25% VAT.",
+        "VAT 12% net": "Net sales taxed at the 12% reduced rate (food/restaurants, hotels).",
+        "VAT 12% VAT": "Output VAT collected at 12%.",
+        "VAT 12% gross": "Gross sales at 12%. Should equal VAT 12% net + VAT 12% VAT.",
+        "VAT 6% net": "Net sales taxed at the 6% lowest rate (books, public transport, cultural events).",
+        "VAT 6% VAT": "Output VAT collected at 6%.",
+        "VAT 6% gross": "Gross sales at 6%. Should equal VAT 6% net + VAT 6% VAT.",
+        "VAT 0% net": "Net sales exempt from VAT (export, intra-EU B2B, etc.). No VAT collected.",
+        "Card in": "Sum of incoming card payments via the Adyen processor.",
+        "Card out": "Sum of card refunds via the Adyen processor.",
+        "Cash in": "Sum of incoming cash payments.",
+        "Cash out": "Sum of cash refunds.",
+        "Store credit in": "Sum of incoming store-credit payments (gift cards, vouchers).",
+        "Store credit out": "Sum of store-credit refunds and top-ups out."
+      }
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "summary",
+      "label": "Summary",
+      "description": "One row per z-report — header, totals, adjustments.",
+      "path": "/api/v1/z-reports~where(timestamp>={dateRange_from},timestamp<={dateRange_to}){posTerminals}~orderBy(timestamp)",
+      "mappedType": "com.heads.z-report-summary",
+      "fetchFormat": "csv",
+      "requires": ["dateRange", "posTerminals"],
+      "outputs": []
+    },
+    {
+      "id": "breakdown",
+      "label": "Breakdown",
+      "description": "Same z-reports, mapped with VAT-by-rate and payment-method columns inlined.",
+      "path": "/api/v1/z-reports~where(timestamp>={dateRange_from},timestamp<={dateRange_to}){posTerminals}~orderBy(timestamp)",
+      "mappedType": "com.heads.z-report-breakdown",
+      "fetchFormat": "csv",
+      "requires": ["dateRange", "posTerminals"],
+      "outputs": []
+    }
+  ],
+  "workbooks": [
+    {
+      "filename": "z-reports-{dateRange_from}_to_{dateRange_to}.xlsx",
+      "sheets": [
+        { "endpoint": "summary", "name": "Summary" },
+        { "endpoint": "breakdown", "name": "Breakdown" }
+      ]
+    }
+  ]
+}
